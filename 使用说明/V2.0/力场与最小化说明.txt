@@ -1,0 +1,48 @@
+﻿分子建模与渲染软件 2.0 力场与能量最小化说明
+核验日期：2026-11-05
+
+一、绘制后赋予力场
+先按元素绘制原子、连接化学键并建立晶胞，再选择原子，打开“力场类型与参数”。原子质量采用元素质量，不要求绘制时手工输入。选择参数库和力场标签后，点击“赋予所选原子”；可同时赋予该标签对应的电荷。不同元素不得赋予同一个力场原子类型；同一元素的不同环境应分别选择、分别赋予。软件不根据元素名称自动判定桥氧、羟基氧或水氧等化学环境。
+赋予后，使用中的原子类型按力场标签顺序连续编号；原子ID、分子编号、已有分组和连接关系保留。原有类型中的部分原子可单独赋予，未选原子保持原来的类型。赋予、清除、参数修订和重编号均进入模型撤销记录。一般类型赋予也禁止把已明确识别为不同元素的原子混为一类；需要改变元素时，先执行元素替换。
+
+二、内置参数范围
+ClayFF 2004：录入原文表1的24个原子项、表2的O-H键伸缩及水H-O-H角参数。氧、羟基、晶格阳离子和水合离子按原文角色分别列出。不包括可选的金属-O-H表面角；不自动补造金属-O共价键。水氧需要两个水氢连接及对应水角。原文R0转换为LAMMPS 12-6定义的sigma=R0/2^(1/6)；epsilon使用原文D0。
+CVFF公开单原子：Ar、He，来自LAMMPS公开分发的cvff.frc。使用A/r^12-B/r^6到epsilon、sigma的解析换算。
+CVFF公开FRC：内置官方公开文件，可读取120种原子参数项及当前支持的等价、谐键、谐角、单项扭转、键电荷增量表。选择此库后，可对具有明确单键连接的水、无环饱和烃、简单醇/醚执行一键识别并赋予。可读取参数项数量不代表相同数量的自动类型规则。ClayFF一键识别支持水，以及已有相应离子电荷的游离Na、K、Cs、Ca、Ba、Cl；复杂矿物环境需明确指定角色。预检通过才一次提交，缺键、缺项、歧义或截断成键分子的选择会返回问题原子列表，原模型保持不变。可以只处理所选完整分子，未选区域不标为已完成。
+COMPASS公开单原子：He、Ne、Ar、Kr、Xe，来自LAMMPS公开分发的compass_published.frc，使用9-6形式。这里的sigma表示最低势能距离，与12-6的零势能距离含义不同。
+CVFF形式及Class II/COMPASS形式用户参数库：提供可编辑参数表和JSON导入导出。空模板不含完整有机分子参数，不能直接作为完整CVFF或COMPASS参数库使用。内置公开单原子子集不能替代这些力场的全部化学类型与参数。
+
+三、参数编辑、导入与验证
+参数编辑器包含形式与单位、原子参数、键角与交叉项三类表格。可修改元素、质量、电荷、epsilon、sigma、拓扑标签、系数及交叉项。空质量字段可按元素补入；其余必要数值必须明确提供。编辑内置库后，显示“编辑副本”并保存原始来源，避免把修订值作为原文参数。
+支持直接导入当前解析器覆盖的CVFF FRC文件，以及MR-forcefield-1 JSON。JSON包含schema、id、name、units、source、pair_form、mixing、special_lj、special_coul、styles、atoms、terms。不是通用的所有力场文件解析器；不支持的FRC内容、ITP及其他格式需转换为支持的参数结构，并核对单位与函数形式。直接导入FRC不代表所有原子类型均可自动赋予。
+原子表采用真实元素符号及显式力场标签。JSON显式拓扑参数按已有原子标签序列匹配，其中星号是标签本身的字符；CVFF FRC原表另按其明确等价和通配规则查找。FRC auto等价回退需明确勾选，回退项会被记录；通配扭转按中心类型连接数归一。键、角、二面角允许反向匹配；JSON improper按声明顺序匹配，FRC入口不自动推定improper中心次序。不能匹配的项、含糊的重复项、不完整的Class II交叉项、非有限值及sixthpower混合中的零sigma均拒绝导出。FRC原表中A≤1e−8且B=0的虚拟零LJ项按epsilon=0处理，并记录在元数据中。
+支持的主项：键harmonic/morse/class2；角harmonic/class2；二面角harmonic/class2；improper cvff/harmonic/class2。Class II角需BondBond和BondAngle；二面角需MiddleBondTorsion、EndBondTorsion、AngleTorsion、AngleAngleTorsion、BondBond13；improper需AngleAngle。各系数顺序遵循LAMMPS对应样式的定义。
+“补齐已绘制键的角”仅在现有键图上生成参数库明确规定的角。CVFF一键流程还会补齐所选范围内由已有键图确定的二面角（proper），不能替代缺失的原始键拓扑；不自动生成improper。参数完整检查验证已有原子与已有拓扑，不等于研究体系的化学完整性、力场适用性或计算结果有效性证明。
+
+四、单位与导出
+支持real与metal：长度均为Å，电荷为元电荷，质量为g/mol；能量分别为kcal/mol、eV。力场库单位和模型单位不同，赋予及导出时转换能量项和对应力常数。换算采用1 eV=23.0605478306 kcal/mol。一般自定义JSON参数表内修改单位选项只改变对表中数值的解释，不自动改写该表的数值。CVFF FRC原始系数固定按real读取，不允许仅修改其单位或函数形式标签；模型为metal时仍正常换算。
+CVFF FRC不为每个原子类型假定固定电荷，类型列表中的“键增量”表示需要结合成键关系计算。自动赋予可累加键电荷增量；ClayFF使用所选环境角色对应的电荷。取消“同时赋予类型电荷”则保留已有电荷，原本缺失的电荷仍需补全。
+“导出data与读取脚本”生成一个data文件和一个同名in文件，含原子、晶胞、质量、现有拓扑、非键系数、拓扑系数及必要的Class II交叉项。in文件规定units、atom_style、boundary、pair/bond/angle/dihedral/improper样式、混合及邻接缩放；长程设置在read_data后初始化。该读取脚本不包含研究任务的动力学流程。
+含电荷且启用长程Coulomb时要求XYZ均周期；全零电荷模型使用截断非键项，不启动不适用的PPPM。净电荷会在导出信息中报告；使用者需核对体系电荷设定。自身导出的data还保留力场库及类型映射注释，方便重新导入。
+
+五、能量最小化与晶胞松弛
+使用本机可用的LAMMPS可执行程序作为计算引擎。程序不会将缺少力场或不完整参数的模型交给引擎，也不会用临时假参数替代缺失参数。当前使用共轭梯度方法；可设置最大迭代次数、最大力评估次数、能量阈值、力阈值和截断距离。力阈值沿用LAMMPS minimize的定义，应结合Fnorm及Fmax判断，不应将二者视为同一个量。
+固定晶胞模式可固定选定原子；其他原子参与位置优化。可选各向同性晶胞松弛仅支持XYZ周期且正交的晶胞，此时不同时固定原子。压力单位为real下atm、metal下bar。非周期模型使用指定距离的截断Coulomb，未采用孤立体系长程求和或板层长程修正。
+每个本地最小化任务生成单个model.data和单个in.relax，所有运行步骤写在该in文件内，并用#+分节。运行文件只引用同目录的ASCII文件名，可用于中文任务目录。临时引擎内速度清零以去掉压力中的动能贡献；返回模型保留原有速度字段，优化只更新坐标、晶胞及必要的周期像信息。输出包含运行日志、最终dump及任务记录。
+界面可读取每步势能、Fnorm、Fmax和晶胞信息。只有引擎的energy tolerance或force tolerance停止理由标为收敛；迭代上限、力评估上限或linesearch alpha is zero均标为未收敛。严格阈值下的水分子优化可能在线搜索精度限制处停止，这与缺少运行结果不同。未收敛结果需经用户明确选择才可替换模型。异常退出不替换原模型。
+应用前检查模型未在运行期间改变、原子ID唯一且完整、类型和电荷不变、坐标与晶胞有限、边界条件不变、固定晶胞不变、固定原子未移动。模型分组、类型、电荷、拓扑、力场和速度保留。跨周期边界移动时更新键周期像，防止显示长距离伪键。结果应用为一次可撤销编辑。
+
+六、实际核验范围
+14项力场测试通过，包括参数数值、R0转换、real/metal换算、混合元素拒绝、部分赋予、撤销、工程与data往返、缺项拒绝；实际LAMMPS读取并执行run 0覆盖ClayFF水、Morse键CVFF形式小体系及带完整交叉项的Class II合成体系。
+7项最小化测试通过，覆盖周期水且固定氧、非周期水、CVFF氩FCC各向同性晶胞松弛、COMPASS氩固定晶胞优化、迭代上限未收敛、缺失或非法参数拒绝、运行期间模型改变或错误结果拒绝。
+最终防护核验通过：未改参数不产生编辑标记；修改参数标记编辑副本；sixthpower零sigma拒绝；无力场拒绝；倾斜晶胞中原子跨界后键长恢复为1.0000070 Å与1.0000052 Å；原速度保留；重复原子ID结果拒绝。
+数值核验不构成对所有体系、任意自定义参数或大规模任务的适用性保证。合成CVFF/Class II体系用于格式和系数链路验证，不作为公开的完整材料参数集。
+
+七、参数与实现依据
+Cygan, Liang, Kalinichev (2004), Journal of Physical Chemistry B, DOI:10.1021/jp0363287。
+作者提供全文：https://randallcygan.com/wp-content/uploads/2017/06/Cygan2004aJPCB.pdf
+LAMMPS参数文件许可说明：https://raw.githubusercontent.com/lammps/lammps/develop/tools/msi2lmp/frc_files/README
+LAMMPS Class II非键项：https://docs.lammps.org/pair_class2.html
+LAMMPS LJ/Coulomb项：https://docs.lammps.org/pair_lj_cut_coul.html
+LAMMPS Class II键、角、二面角和improper：https://docs.lammps.org/bond_class2.html ; https://docs.lammps.org/angle_class2.html ; https://docs.lammps.org/dihedral_class2.html ; https://docs.lammps.org/improper_class2.html
+LAMMPS最小化与晶胞松弛：https://docs.lammps.org/minimize.html ; https://docs.lammps.org/fix_box_relax.html

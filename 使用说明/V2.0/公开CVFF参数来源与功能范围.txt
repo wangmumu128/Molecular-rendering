@@ -1,0 +1,16 @@
+公开CVFF参数来源与功能范围
+
+文件：cvff.frc
+来源：https://raw.githubusercontent.com/lammps/lammps/develop/tools/msi2lmp/frc_files/cvff.frc
+许可说明：https://raw.githubusercontent.com/lammps/lammps/develop/tools/msi2lmp/frc_files/README
+随附README为官方原文。该说明仅适用于官方发行目录中的公开文件，不能据此推定其他FRC文件或商业参数库可自由分发。
+
+读取形式：CVFF 12–6、谐键、谐角、单项周期扭转、等价表、auto等价表、键电荷增量。
+不读取Morse键及交叉项，不自动推定improper中心次序。明确JSON参数可继续人工编辑和使用。
+扭转通配端点系数按两个中心类型的连接数进行归一，依据LAMMPS msi2lmp的转换约定。
+https://raw.githubusercontent.com/lammps/lammps/develop/tools/msi2lmp/src/GetParameters.c
+FRC中A≤1e−8且B=0的虚拟零LJ参数按ε=0处理；此处理记录在参数库元数据中。
+
+一键原子类型识别目前针对已有明确单键连接的水、无环饱和烃和简单醇/醚；不通过元素颜色或显示名称猜测复杂化学环境。ClayFF支持明确水拓扑及已有相应离子电荷的游离Na、K、Cs、Ca、Ba、Cl。对完整的含钙水化硅酸盐模型，按输入位点、Si/Al 配位和 O–H 连接识别原子角色，并建立 O–H 伸缩和水角。钙角色不明确时，可手动指定其非键参数。保留文件电荷和按力场重新赋电荷可分别选择。该体相预设省略可选金属–O–H 表面角项。
+参数文件只提供数值与等价映射，不替代化学环境识别规则。未覆盖类型、缺键、电荷或参数缺项会显示问题原子；预检通过才提交。仅所选完整分子模式属于明确的局部操作，未选区域不标为已完成。
+

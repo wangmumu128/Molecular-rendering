@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html><head><title>V2.0模型与运行脚本导出说明</title><meta name="qrichtext" content="1" /><meta charset="utf-8" /><style type="text/css">
+p, li { white-space: pre-wrap; }
+hr { height: 1px; border-width: 0; }
+li.unchecked::marker { content: "\2610"; }
+li.checked::marker { content: "\2612"; }
+</style><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{max-width:1000px;margin:30px auto;padding:0 24px;background:#fff;color:#18324c;font-family:"Microsoft YaHei",sans-serif!important;font-size:16px!important;line-height:1.8}
+h1,h2{line-height:1.5;color:#174b7d}h2{border-bottom:1px solid #dbe6f1;padding-top:20px}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccd7e5;padding:8px}
+pre{padding:12px;background:#f2f6fa}
+</style></head><body style=" font-family:'Microsoft YaHei UI'; font-size:9pt; font-weight:400; font-style:normal;">
+<h1 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:xx-large; font-weight:700;">分子建模与渲染软件 2.0：模型与运行脚本导出</span></h1>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">说明日期：2026-11-16。</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">1. 操作入口</span></h2>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">主界面进入建模页，点击导出运行包；编辑器工具栏也有运行包按钮，文件菜单提供相同入口，快捷键为Ctrl+Shift+E。原有结构data导出继续保留。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">先完成结构、晶胞、边界、力场和电荷设置。运行包要求所有原子与拓扑参数完整。导出使用打开面板时的模型快照，不改写编辑器模型。</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">2. 设置任务顺序</span></h2>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">在任务阶段页添加阶段，用上移、下移调整执行顺序。公共参数包括时间步长、非键截断距离、静电方式、初始速度、温度和随机种子。</p>
+<table border="1" style=" border-collapse:collapse;" cellpadding="4">
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">阶段</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">可编辑参数</span></p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">能量最小化</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">能量与力容差、最大迭代数、能量评估次数；可选择各向同性晶胞松弛及目标压力</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">NVT</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">起止温度、温度阻尼、运行步数</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">NPT</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">起止温度与压力、温压阻尼、控压方向、运行步数</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">恒速度拉拔</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">坐标轴方向、正负速度、步数、热浴温度、阻尼、标距与面积</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">恒力拉拔</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">坐标轴方向、拉拔组总外力、步数、热浴设置、标距与面积</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">弹簧牵引</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">移动质心约束中心的速度、整个拉拔组的弹簧刚度、方向、步数、热浴设置、标距与面积</p></td></tr></table>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">最小化须位于动力学阶段之前。阶段完成后解除该阶段的积分与输出fix，再进入下一阶段。一次提交即顺序执行整个in文件。</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">3. 分组与输出</span></h2>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">固定端、拉拔组和相互作用A/B组均可选当前所选原子、已有命名分组或多种原子类型，也可修改编号范围。固定端与拉拔组不允许重叠；A/B相互作用组必须非空且互不重叠。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">恒速度组由指定运动驱动，不重复积分。恒力和弹簧组采用动力学积分；外力按原子质量分配，输入力和刚度均对应整个拉拔组。热浴温控只作用于非固定、非拉拔原子。</p>
+<table border="1" style=" border-collapse:collapse;" cellpadding="4">
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">输出</span></p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-weight:700;">含义</span></p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">trajectory.lammpstrj、final.dump</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">轨迹与最终结构，保留原子ID；开启应力时包含6个原子构型应力分量</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">stage开头的interaction文件</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">两组非键相互作用能与力，包括pair及启用的Kspace项；不包含键、角等成键能，保留special_bonds缩放</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">stage开头的stress文件</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">按全晶胞体积平均的构型应力，拉伸为正，GPa；不含动能，真空体积影响归一化</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">stage开头的pull文件</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">拉拔组展开质心位移、施加力/体系反力，以及启用的名义应力和应变</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">stage开头的temperature文件</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">实际温控组温度，与包含固定端和拉拔运动的全体系thermo温度区分</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">final_interaction.txt、final_stress.txt</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">开启对应输出时的最终采样，适用于仅最小化任务</p></td></tr>
+<tr>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">final.restart、run.log</p></td>
+<td>
+<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">重启状态与运行日志</p></td></tr></table>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">原子构型应力的六列依次为xx、yy、zz、xy、xz、yz。real单位下为atm·Å³，metal单位下为bar·Å³，没有除以原子体积，不能直接当作GPa。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">标距和面积为0时不输出对应名义量；需要名义应力和应变时，应填写研究体系的参考标距和初始受力面积。固定晶胞加载的晶胞应变可为0，不等于拉拔位移为0。</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">4. 编辑与导出</span></h2>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">点击预检查/生成脚本后，在脚本编辑页修改in.run或sub.sb。每个功能段前有#+注释，段间留空行。修改界面参数会使旧预览失效，需重新生成；已有手工编辑会先提示确认。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">选择一个尚不存在的新任务文件夹，导出以下文件：</p>
+<ul style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;">
+<li style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">model.data：模型、质量、电荷、拓扑及匹配的力场参数。</li>
+<li style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">in.run：全部顺序任务及输出命令。</li>
+<li style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">sub.sb：唯一的Linux Slurm启动脚本。</li>
+<li style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">运行说明.txt：单位、统计定义及任务运行说明。</li></ul>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">已有目录不覆盖。手动脚本仅做文件引用、单位、边界和力场样式等基本一致性检查，不等同于完整LAMMPS语法和计算语义验证；改变力场形式应回到力场及参数页修改后重新生成。</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">5. Linux超算运行</span></h2>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">在超算设置页填写实际分区、账户、进程数、线程数、运行时限及LAMMPS可执行名称。模块加载命令可在sub.sb中编辑。支持srun、mpirun或单进程直接启动。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">上传整个运行包，进入该目录后执行：</p>
+<pre style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-family:'Courier New';">sbatch sub.sb</span></pre>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">程序只导出文件，不自动提交计算。集群需提供与所选力场样式匹配的LAMMPS。最小化的收敛状态、动力学稳定性与加载条件需根据运行日志判断；界面初始数值均可修改。</p>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">当前模板支持real/metal单位及程序已有力场导出链路。NPT只能在周期轴控压，固定原子任务不与NPT合用。晶胞松弛要求三向周期且无固定端。几何约束、局部轴固定和刚体组不能被静默转换，当前会提示处理后再导出。</p>
+<h2 style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" font-size:x-large; font-weight:700;">6. 命令依据</span></h2>
+<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">参数语义参照LAMMPS官方文档：<a href="https://docs.lammps.org/fix_nh.html"><span style=" color:#003e92;">NVT/NPT</span></a>、<a href="https://docs.lammps.org/fix_move.html"><span style=" color:#003e92;">指定运动</span></a>、<a href="https://docs.lammps.org/fix_addforce.html"><span style=" color:#003e92;">外加载力</span></a>、<a href="https://docs.lammps.org/compute_group_group.html"><span style=" color:#003e92;">组间能量</span></a>、<a href="https://docs.lammps.org/compute_stress_atom.html"><span style=" color:#003e92;">原子应力</span></a>。</p></body></html>
