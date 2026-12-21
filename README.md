@@ -10,7 +10,7 @@
 
 **分析 → 孔道与界面分析** 提供二维离子孔道侵入深度、液滴接触角、分子偶极矩和偶极角。附中文数据表、图件和参数记录。[下载 73 项分析结果与论文使用指南](https://github.com/wangmumu128/Molecular-rendering/releases/download/v2.0-20261221/MR-2.0-Analysis-Guide.html)，保存后在浏览器中打开。
 
-本地 AI 控制服务单独发布于 [MR-MCP](https://github.com/wangmumu128/MR-MCP)。[2026-12-05 旧版安装包](https://github.com/wangmumu128/Molecular-rendering/releases/tag/v2.0) 仍可下载。
+本地 AI 控制服务 [MR-MCP](https://github.com/wangmumu128/MR-MCP) 需要独立的仓库访问权限。桌面版可单独安装使用。[2026-12-05 旧版安装包](https://github.com/wangmumu128/Molecular-rendering/releases/tag/v2.0) 仍可下载。
 
 ## 2.0 更新内容
 
