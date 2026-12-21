@@ -1,6 +1,8 @@
 # 分子建模与渲染软件 2.0 使用说明
 
-本次发布于2026-12-05，安装包构建和回归核验完成于2026-12-01。
+本次发布于 2026-12-21，版本号为 2.0。
+
+[下载 73 项分析结果与论文使用指南](https://github.com/wangmumu128/Molecular-rendering/releases/download/v2.0-20261221/MR-2.0-Analysis-Guide.html)。右侧分析页可进入逐帧团簇、孔道与界面分析。安装目录也包含同一份指南。
 
 ## 当前版本
 
@@ -11,7 +13,7 @@
 - [全轨迹冰相](V2.0/全轨迹冰相说明.txt)
 - [力场与最小化范围](V2.0/力场与最小化说明.txt)
 - [安装、升级与激活](V2.0/安装与激活说明.txt)
-- [检测与性能报告下载](https://github.com/wangmumu128/Molecular-rendering/releases/download/v2.0/V2.0-Verification-Performance.html)
+- [2026-12-05 检测与性能报告](https://github.com/wangmumu128/Molecular-rendering/releases/download/v2.0/V2.0-Verification-Performance.html)
 
 ## 旧版参考手册
 

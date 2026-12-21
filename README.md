@@ -2,11 +2,15 @@
 
 面向分子结构、晶胞和分子动力学轨迹的 Windows 桌面软件，集成建模、可视化、轨迹分析及模型与运行脚本导出。
 
-**当前版本 2.0｜Windows 10/11 64位｜发布于2026-12-05｜联系邮箱 3175911862@qq.com**
+**当前版本 2.0｜Windows 10/11 64位｜发布于2026-12-21｜联系邮箱 3175911862@qq.com**
 
-[下载2.0安装包](https://github.com/wangmumu128/Molecular-rendering/releases/download/v2.0/MolecularRendering-2.0-Windows-x64-Setup.exe) · [本次发布](https://github.com/wangmumu128/Molecular-rendering/releases/tag/v2.0) · [使用说明](使用说明/README.md) · [更新记录](CHANGELOG.md)
+[下载 2.0 安装包](https://github.com/wangmumu128/Molecular-rendering/releases/download/v2.0-20261221/MolecularRendering-2.0-Windows-x64-Setup.exe) · [本次发布](https://github.com/wangmumu128/Molecular-rendering/releases/tag/v2.0-20261221) · [使用说明](使用说明/README.md) · [更新记录](CHANGELOG.md)
 
-本次公开发布采用2026-12-01完成构建和回归核验的2.0安装包，包含此前2.0建模与界面改进，以及最新的功能修复和性能优化。
+在右侧 **分析 → 逐帧团簇** 中，按粒子间距离或已有键识别全部帧。拖动时间轴查看各帧成员，单独显示、改色、隐藏或导出所选团簇。跟踪需要稳定且唯一的原子编号。
+
+**分析 → 孔道与界面分析** 提供二维离子孔道侵入深度、液滴接触角、分子偶极矩和偶极角。附中文数据表、图件和参数记录。[下载 73 项分析结果与论文使用指南](https://github.com/wangmumu128/Molecular-rendering/releases/download/v2.0-20261221/MR-2.0-Analysis-Guide.html)，保存后在浏览器中打开。
+
+本地 AI 控制服务单独发布于 [MR-MCP](https://github.com/wangmumu128/MR-MCP)。[2026-12-05 旧版安装包](https://github.com/wangmumu128/Molecular-rendering/releases/tag/v2.0) 仍可下载。
 
 ## 2.0 更新内容
 
@@ -23,7 +27,11 @@
 
 力场功能以已支持的参数库、化学类型与完整性检查为限，不能仅凭元素名称对任意材料自动赋予完整力场。详见[力场范围与最小化说明](使用说明/V2.0/力场与最小化说明.txt)及[公开CVFF参数范围](使用说明/V2.0/公开CVFF参数来源与功能范围.txt)。简单松弛依赖可用的LAMMPS计算程序。
 
-## 本次修复与性能核验
+## 2026-12-21 验证范围
+
+核对安装包内 2,169 个文件，在解包后的程序验证四帧团簇识别、成员筛选、处理器出图、界面分析示例及冰相识别。原有 73 项管线操作逐项运行样例。论文分析还需核对体系、边界、阈值及不确定度。详见[本次更新说明](使用说明/V2.0/V2.0本次更新说明.txt)。
+
+## 2026-12-05 修复与性能核验
 
 - 修复非周期大模型距离选择被候选数量限制拒绝的问题。
 - 无晶胞邻居搜索改用空间索引，降低稠密候选距离数组的内存与计算开销。

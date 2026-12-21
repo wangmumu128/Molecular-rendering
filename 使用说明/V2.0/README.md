@@ -1,6 +1,8 @@
 # 2.0 使用说明目录
 
-发布时间2026-12-05，构建核验日期2026-12-01。安装包中也包含以下说明和图片。
+本次发布于 2026-12-21，版本号为 2.0。
+
+[下载 73 项分析结果与论文使用指南](https://github.com/wangmumu128/Molecular-rendering/releases/download/v2.0-20261221/MR-2.0-Analysis-Guide.html)。右侧分析页可进入逐帧团簇、孔道与界面分析。安装目录也包含同一份指南。
 
 ## 建模
 
@@ -17,7 +19,7 @@
 - [方向键旋转](方向键旋转说明.txt)
 - [全轨迹冰相与氢氧分组](全轨迹冰相说明.txt)
 - [更新说明](V2.0本次更新说明.txt)
-- [检测与性能报告下载](https://github.com/wangmumu128/Molecular-rendering/releases/download/v2.0/V2.0-Verification-Performance.html)
+- [2026-12-05 检测与性能报告](https://github.com/wangmumu128/Molecular-rendering/releases/download/v2.0/V2.0-Verification-Performance.html)
 
 液面缓存仅在同一进程内复用，主要加速改色和调整透明度时的重复构面。首次构面不因此提速。RDF仍按每帧粒子数与晶胞体积归一化后等权平均。
 
